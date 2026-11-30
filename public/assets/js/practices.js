@@ -35,7 +35,7 @@
       clearInterval(timer); timer = null;
       startBtn.innerHTML = finished ? "Again! <span class='arrow'>↻</span>" : "Start the reset <span class='arrow'>→</span>";
       if (finished) {
-        setPrompt("Reset complete. Now go be a lamp. ☀");
+        setPrompt("Reset complete. Now go be a lamp. 💡");
         store.set("laughs", store.get("laughs", 0) + 1);
         showStats();
         const sun = $(".timer .sun"); sun && sun.laugh && sun.laugh();
@@ -166,7 +166,7 @@
       store.set("journal", entries);
       jText.value = ""; store.set("draft", "");
       renderEntries();
-      const b = $("#j-save"); b.textContent = "Saved ☀"; setTimeout(() => (b.textContent = "Save entry"), 1600);
+      const b = $("#j-save"); b.textContent = "Saved 💡"; setTimeout(() => (b.textContent = "Save entry"), 1600);
     });
     $("#j-download").addEventListener("click", () => {
       const entries = store.get("journal", []);

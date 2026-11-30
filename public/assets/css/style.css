@@ -71,7 +71,7 @@ button, input, textarea { font: inherit; color: inherit; }
 /* ---------- Typography ---------- */
 .display, h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 560;
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   line-height: 0.98;
   letter-spacing: -0.02em;
@@ -148,7 +148,7 @@ em, .italic { font-style: italic; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
 .brand {
   display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--font-display); font-weight: 800; font-size: 22px;
+  font-family: var(--font-display); font-weight: 650; font-size: 22px;
   font-variation-settings: "SOFT" 100, "WONK" 1;
   text-decoration: none; letter-spacing: -0.01em;
 }
@@ -191,15 +191,17 @@ em, .italic { font-style: italic; }
 
 /* ---------- Sun ---------- */
 .sun { width: 100%; height: auto; overflow: visible; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.sun .rays { transform-origin: 200px 200px; animation: spin 60s linear infinite; }
-.sun .rays rect { fill: var(--yellow); }
+.sun .rays rect { fill: var(--yellow); transform-box: fill-box; transform-origin: center; animation: glow 3.2s ease-in-out infinite; }
+.sun .base { fill: var(--ink); }
+.sun .shine { fill: none; stroke: var(--cream); stroke-width: 10; stroke-linecap: round; opacity: .75; }
 .sun .face-wrap { transform-origin: 200px 200px; transition: transform .6s var(--bounce); }
 .sun .disc { fill: var(--yellow); }
 .sun .eye { fill: var(--ink); transform-box: fill-box; transform-origin: center; animation: blink 6s infinite; }
 .sun .smile { fill: none; stroke: var(--ink); stroke-width: 11; stroke-linecap: round; transition: d .4s var(--ease); }
 .sun .cheek { fill: var(--coral); opacity: .55; }
 .sun.laughing .face-wrap { animation: giggle .5s ease-in-out 3; }
-.sun.laughing .rays { animation-duration: 3s; }
+.sun.laughing .rays rect { animation-duration: .5s; }
+@keyframes glow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.78); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes blink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(0.1); } }
 @keyframes giggle { 0%, 100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-6deg) translateY(-6px); } 75% { transform: rotate(6deg) translateY(-6px); } }
@@ -214,13 +216,12 @@ em, .italic { font-style: italic; }
 .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
 .hero-title {
   font-size: clamp(3rem, 8.6vw, 9rem);
-  font-weight: 900;
-  line-height: 0.86;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
+  font-weight: 480;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }
 .hero-title .line { display: block; white-space: nowrap; }
-.hero-title .seriously { color: var(--blue); font-style: italic; letter-spacing: -0.03em; }
+.hero-title .seriously { color: var(--blue); font-style: italic; font-weight: 420; letter-spacing: -0.02em; }
 .hero-title .ast { color: var(--coral); font-style: normal; display: inline-block; transform: translateY(-0.28em); font-size: .6em; }
 .hero-foot { margin-top: clamp(28px, 4vw, 48px); max-width: 520px; }
 .hero-foot .lede { color: var(--ink); margin-bottom: 8px; }
@@ -255,7 +256,7 @@ em, .italic { font-style: italic; }
 .marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .marquee span {
-  font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 5vw, 3.8rem);
+  font-family: var(--font-display); font-weight: 560; font-size: clamp(2rem, 5vw, 3.8rem);
   font-variation-settings: "SOFT" 100, "WONK" 1;
   text-transform: uppercase; white-space: nowrap; letter-spacing: -0.01em;
   padding-right: .5em;
@@ -384,7 +385,7 @@ em, .italic { font-style: italic; }
 .portrait-wrap .sticker {
   position: absolute; right: -16px; bottom: 40px; width: 130px; height: 130px; border-radius: 50%;
   background: var(--coral); border: 2px solid var(--ink); display: grid; place-items: center; text-align: center;
-  font-family: var(--font-display); font-weight: 800; font-size: 17px; line-height: 1.05; transform: rotate(12deg);
+  font-family: var(--font-display); font-weight: 650; font-size: 17px; line-height: 1.05; transform: rotate(12deg);
   animation: spin 30s linear infinite;
 }
 .about blockquote {
@@ -405,7 +406,7 @@ em, .italic { font-style: italic; }
   margin-top: var(--section);
 }
 .cta .smile-arc { position: absolute; left: 50%; top: -45%; transform: translateX(-50%); width: 140%; max-width: none; opacity: .5; pointer-events: none; }
-.cta h2 { font-size: clamp(3rem, 9vw, 8.5rem); font-weight: 900; line-height: .9; max-width: 14ch; position: relative; }
+.cta h2 { font-size: clamp(3rem, 9vw, 8.5rem); font-weight: 480; line-height: .9; max-width: 14ch; position: relative; }
 .cta h2 em { color: var(--blue); }
 .cta .join { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; margin: 28px 0 24px; position: relative; }
 .signup { display: flex; gap: 10px; max-width: 560px; position: relative; flex-wrap: wrap; }
@@ -417,7 +418,7 @@ em, .italic { font-style: italic; }
 .signup-msg { margin-top: 14px; font-weight: 600; min-height: 1.6em; position: relative; }
 .site-footer { background: var(--ink); color: var(--cream); padding: 56px 0 40px; }
 .site-footer .wrap { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
-.site-footer .brand svg .rays rect, .site-footer .brand svg circle { fill: var(--yellow); }
+.site-footer .brand svg .glass, .site-footer .brand svg .rays rect { fill: var(--yellow); }
 .site-footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
 .site-footer nav a { text-decoration: none; opacity: .8; }
 .site-footer nav a:hover { opacity: 1; color: var(--yellow); }
@@ -426,7 +427,7 @@ em, .italic { font-style: italic; }
 
 /* ---------- Page heros (inner pages) ---------- */
 .page-hero { padding: clamp(56px, 10vw, 140px) 0 clamp(40px, 6vw, 80px); position: relative; overflow: hidden; }
-.page-hero h1 { font-size: clamp(3.4rem, 10vw, 9rem); font-weight: 900; line-height: .88; max-width: 12ch; }
+.page-hero h1 { font-size: clamp(3.4rem, 10vw, 9rem); font-weight: 480; line-height: .88; max-width: 12ch; }
 .page-hero h1 em { color: var(--blue); }
 .page-hero .lede { margin-top: 28px; }
 .page-hero .deco { position: absolute; right: -60px; top: 40px; width: clamp(180px, 30vw, 420px); pointer-events: none; }
@@ -438,7 +439,7 @@ em, .italic { font-style: italic; }
 .essay-hero .kicker { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 28px; }
 .essay-hero .kicker a { text-decoration: none; font-weight: 600; }
 .essay-hero .kicker .tag { border: 2px solid var(--ink); border-radius: var(--r-pill); padding: 5px 12px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-.essay-hero h1 { font-size: clamp(2.8rem, 7.5vw, 6.8rem); font-weight: 900; line-height: .92; max-width: 14ch; }
+.essay-hero h1 { font-size: clamp(2.8rem, 7.5vw, 6.8rem); font-weight: 520; line-height: .92; max-width: 14ch; }
 .essay-hero .dek { font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.4; color: var(--ink-soft); max-width: 36ch; margin: 28px 0 32px; font-family: var(--font-display); font-weight: 400; font-variation-settings: "SOFT" 100, "opsz" 36; }
 .essay-hero .byline { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; font-size: 15px; color: var(--ink-soft); padding-bottom: 32px; }
 .essay-hero .byline b { color: var(--ink); }
@@ -447,7 +448,7 @@ em, .italic { font-style: italic; }
 
 .prose { max-width: 700px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) var(--gutter) 0; font-size: clamp(18px, 1.3vw, 20px); line-height: 1.75; }
 .prose > p:first-of-type::first-letter {
-  font-family: var(--font-display); font-weight: 900; float: left;
+  font-family: var(--font-display); font-weight: 600; float: left;
   font-size: 5.4em; line-height: .82; padding: .06em .12em 0 0; color: var(--coral);
   font-variation-settings: "SOFT" 100, "WONK" 1;
 }
@@ -472,7 +473,7 @@ em, .italic { font-style: italic; }
 @media (min-width: 1100px) { .pullquote { margin: 2.4em -180px; } }
 @media (max-width: 760px) { .pullquote { margin: 2em 0; padding: 0; } }
 .pullquote p {
-  font-family: var(--font-display); font-weight: 800; font-style: italic;
+  font-family: var(--font-display); font-weight: 480; font-style: italic;
   font-variation-settings: "SOFT" 100, "WONK" 1;
   font-size: clamp(1.9rem, 4.2vw, 3.4rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0;
 }
@@ -538,7 +539,7 @@ em, .italic { font-style: italic; }
 .tiny { font-size: 14px; color: var(--ink-faint); }
 
 /* No-complain */
-.streak { font-family: var(--font-display); font-weight: 900; font-size: clamp(6rem, 16vw, 11rem); line-height: .85; color: var(--blue); font-variant-numeric: tabular-nums; }
+.streak { font-family: var(--font-display); font-weight: 560; font-size: clamp(6rem, 16vw, 11rem); line-height: .85; color: var(--blue); font-variant-numeric: tabular-nums; }
 .streak-label { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; }
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; width: 100%; max-width: 360px; }
 .days span { aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
@@ -571,3 +572,18 @@ em, .italic { font-style: italic; }
 /* ---------- 404 ---------- */
 .notfound { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 64px 0; }
 .notfound .sun { width: 220px; margin: 0 auto 24px; }
+
+/* ---------- The Dawn (joy is already here) ---------- */
+.dawn-band {
+  position: relative; overflow: hidden; border-radius: var(--r-lg); border: 2px solid var(--ink);
+  background: linear-gradient(180deg, #4A7CFF 0%, #7E9DFF 34%, #FF9A84 70%, #FFC93C 100%);
+  padding: clamp(40px, 7vw, 100px) clamp(24px, 5vw, 80px) clamp(220px, 26vw, 340px);
+}
+.dawn-band .eyebrow { color: var(--ink); }
+.dawn-band h2 { max-width: 12ch; position: relative; z-index: 1; }
+.dawn-band h2 em { color: var(--cream); }
+.dawn-band .copy { max-width: 46ch; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.6; margin-top: 24px; position: relative; z-index: 1; }
+.dawn-band .src { font-size: 14px; opacity: .75; font-style: italic; }
+.dawn-sun { position: absolute; left: 50%; bottom: 0; width: min(900px, 130%); transform: translate(-50%, 30%); transition: transform 2.6s var(--ease); pointer-events: none; }
+.dawn-band.in .dawn-sun { transform: translate(-50%, 0); }
+.dawn-sun .beams { transform-origin: 450px 330px; animation: spin 90s linear infinite; }

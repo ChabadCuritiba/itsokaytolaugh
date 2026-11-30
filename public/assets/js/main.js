@@ -14,7 +14,7 @@ const ESSAYS = [
   {
     slug: "the-mystery-of-perfect-joy",
     title: "The Mystery of Perfect Joy",
-    hook: "We spend the word “joy” like small change. The real thing hasn’t been seen since Eden — and it’s on its way back.",
+    hook: "We spend the word “joy” like small change. The real thing hasn’t been seen since Eden — and its light is already rising.",
     minutes: 9,
     tag: "Flagship essay",
     topic: "torah",
@@ -58,30 +58,43 @@ const ESSAYS = [
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-function sunSVG({ face = true, label = "A smiling sun" } = {}) {
-  const rays = Array.from({ length: 12 }, (_, i) =>
-    `<rect x="186" y="6" width="28" height="74" rx="14" transform="rotate(${i * 30} 200 200)"/>`
+/* The brand mark: a smiling light bulb surrounded by rays of light */
+function sunSVG({ face = true, label = "A smiling light bulb" } = {}) {
+  const angles = [-120, -90, -60, -30, 0, 30, 60, 90, 120];
+  const rays = angles.map((a, i) =>
+    `<g transform="rotate(${a} 200 172)"><rect x="189" y="8" width="22" height="44" rx="11" style="animation-delay:${(i * 0.18).toFixed(2)}s"/></g>`
   ).join("");
   const faceMarkup = face
-    ? `<ellipse class="eye" cx="162" cy="182" rx="13" ry="19"/>
-       <ellipse class="eye" cx="238" cy="182" rx="13" ry="19"/>
-       <ellipse class="cheek" cx="132" cy="226" rx="20" ry="12"/>
-       <ellipse class="cheek" cx="268" cy="226" rx="20" ry="12"/>
-       <path class="smile" d="M146 222 Q200 284 254 222"/>`
+    ? `<ellipse class="eye" cx="165" cy="160" rx="12" ry="17"/>
+       <ellipse class="eye" cx="235" cy="160" rx="12" ry="17"/>
+       <ellipse class="cheek" cx="136" cy="200" rx="18" ry="11"/>
+       <ellipse class="cheek" cx="264" cy="200" rx="18" ry="11"/>
+       <path class="smile" d="${SMILE}"/>`
     : "";
   return `<svg class="sun" viewBox="0 0 400 400" role="img" aria-label="${label}">
     <g class="rays">${rays}</g>
-    <g class="face-wrap"><circle class="disc" cx="200" cy="200" r="112"/>${faceMarkup}</g>
+    <g class="face-wrap">
+      <path class="disc glass" d="M152 262 C118 240 95 210 95 172 A105 105 0 0 1 305 172 C305 210 282 240 248 262 L248 284 L152 284 Z"/>
+      <path class="shine" d="M126 150 A78 78 0 0 1 168 102"/>
+      ${faceMarkup}
+      <rect class="base" x="148" y="290" width="104" height="22" rx="11"/>
+      <rect class="base" x="156" y="317" width="88" height="20" rx="10"/>
+      <path class="base" d="M176 342 h48 a24 20 0 0 1 -48 0 Z"/>
+    </g>
   </svg>`;
 }
+const SMILE = "M152 196 Q200 250 248 196";
+const LAUGH = "M146 190 Q200 288 254 190 Z";
 
 function miniSun() {
-  const rays = Array.from({ length: 8 }, (_, i) =>
-    `<rect x="17" y="1" width="6" height="9" rx="3" fill="#FFC93C" transform="rotate(${i * 45} 20 20)"/>`
+  const rays = [-90, -45, 0, 45, 90].map(a =>
+    `<rect x="19" y="0.5" width="2.4" height="4" rx="1.2" fill="#FFC93C" transform="rotate(${a} 20 16)"/>`
   ).join("");
   return `<svg viewBox="0 0 40 40" aria-hidden="true"><g class="rays">${rays}</g>
-    <circle cx="20" cy="20" r="10" fill="#FFC93C"/>
-    <path d="M15.5 21.5 Q20 26 24.5 21.5" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+    <path class="glass" d="M15.6 24 C13 22 11 19.5 11 16 A9 9 0 0 1 29 16 C29 19.5 27 22 24.4 24 L24.4 26 L15.6 26 Z" fill="#FFC93C"/>
+    <path d="M16.5 18 Q20 21.6 23.5 18" fill="none" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="15.4" y="27" width="9.2" height="3" rx="1.5" fill="currentColor"/>
+    <rect x="16.6" y="31" width="6.8" height="2.6" rx="1.3" fill="currentColor"/></svg>`;
 }
 
 /* Decorative art for color blocks */
@@ -95,10 +108,13 @@ function blockArt(kind, color) {
         <circle cx="470" cy="110" r="54" fill="${coral}" stroke="${ink}" stroke-width="5"/></svg>`;
     case "sun":
       return `<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g transform="translate(420 150)">${Array.from({ length: 16 }, (_, i) => `<rect x="-9" y="-190" width="18" height="70" rx="9" fill="${yellow}" transform="rotate(${i * 22.5})"/>`).join("")}
-        <circle r="100" fill="${yellow}" stroke="${ink}" stroke-width="5"/>
-        <path d="M-40 10 Q0 55 40 10" fill="none" stroke="${ink}" stroke-width="9" stroke-linecap="round"/>
-        <circle cx="-30" cy="-22" r="9" fill="${ink}"/><circle cx="30" cy="-22" r="9" fill="${ink}"/></g></svg>`;
+        <g transform="translate(330 -10) scale(.95)">
+          ${[-120, -90, -60, -30, 0, 30, 60, 90, 120].map(a => `<rect x="189" y="2" width="22" height="44" rx="11" fill="${yellow}" transform="rotate(${a} 200 172)"/>`).join("")}
+          <path d="M152 262 C118 240 95 210 95 172 A105 105 0 0 1 305 172 C305 210 282 240 248 262 L248 284 L152 284 Z" fill="${yellow}" stroke="${ink}" stroke-width="5"/>
+          <circle cx="170" cy="160" r="10" fill="${ink}"/><circle cx="230" cy="160" r="10" fill="${ink}"/>
+          <path d="M158 196 Q200 244 242 196" fill="none" stroke="${ink}" stroke-width="10" stroke-linecap="round"/>
+          <rect x="148" y="290" width="104" height="22" rx="11" fill="${ink}"/><rect x="156" y="317" width="88" height="20" rx="10" fill="${ink}"/>
+        </g></svg>`;
     case "rings":
       return `<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         ${[260, 210, 160, 110, 60].map((r, i) => `<circle cx="160" cy="420" r="${r}" fill="${i % 2 ? blue : cream}" opacity="${i % 2 ? 1 : 0.18 + i * 0.05}"/>`).join("")}
@@ -203,7 +219,7 @@ function renderChrome() {
 /* ---- Suns ---- */
 function renderSuns() {
   $$("[data-sun]").forEach(el => {
-    el.innerHTML = sunSVG({ face: el.dataset.sun !== "plain", label: el.dataset.label || "A smiling sun" });
+    el.innerHTML = sunSVG({ face: el.dataset.sun !== "plain", label: el.dataset.label || "A smiling light bulb" });
   });
   $$(".sun").forEach(sun => {
     const laugh = () => {
@@ -212,13 +228,13 @@ function renderSuns() {
       sun.classList.add("laughing");
       const smile = $(".smile", sun);
       if (smile) {
-        smile.setAttribute("d", "M140 214 Q200 310 260 214 Z");
+        smile.setAttribute("d", LAUGH);
         smile.style.fill = "#1A1A1A";
       }
       clearTimeout(sun._t);
       sun._t = setTimeout(() => {
         sun.classList.remove("laughing");
-        if (smile) { smile.setAttribute("d", "M146 222 Q200 284 254 222"); smile.style.fill = ""; }
+        if (smile) { smile.setAttribute("d", SMILE); smile.style.fill = ""; }
       }, 1600);
     };
     sun.addEventListener("click", laugh);
@@ -330,7 +346,7 @@ function initSignup() {
       });
       if (!res.ok) throw new Error(res.status);
       form.reset();
-      msg.textContent = "You’re in. Welcome to the quest ☀";
+      msg.textContent = "You’re in. Welcome to the quest 💡";
       $$(".sun").forEach(s => s.laugh && s.laugh());
     } catch (_) {
       msg.textContent = "Something went wrong on our end. Please try again.";
