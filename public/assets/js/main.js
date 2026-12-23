@@ -156,7 +156,9 @@ function renderChrome() {
         <nav class="nav" id="site-nav" aria-label="Main">
           <a href="/essays"${is("/essays")}>Essays</a>
           <a href="/practices"${is("/practices")}>Practices</a>
+          <a href="/#books">Books</a>
           <a href="/about"${is("/about")}>The Quest</a>
+          <a href="/contact"${is("/contact")}>Contact</a>
           <a class="btn btn-small" href="#join">Join the quest</a>
         </nav>
       </div>
@@ -187,12 +189,15 @@ function renderChrome() {
         <div>
           <a class="brand" href="/">${miniSun()}<span>It’s okay to laugh<span class="dot">.</span></span></a>
           <p class="tagline">Joy is a serious practice.</p>
+          <a class="footer-mail" href="mailto:joycoach609@gmail.com">joycoach609@gmail.com</a>
           <small>© ${new Date().getFullYear()} It’s okay to laugh. Made with a straight face.</small>
         </div>
         <nav aria-label="Footer">
           <a href="/essays">Essays</a>
           <a href="/practices">Practices</a>
+          <a href="/#books">Books</a>
           <a href="/about">The Quest</a>
+          <a href="/contact">Contact</a>
           <a href="#join">Newsletter</a>
         </nav>
       </div>

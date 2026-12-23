@@ -28,7 +28,7 @@ A static site (plain HTML, CSS, and JavaScript, no build step) hosted on Firebas
 - **Essay cards** (home, essays page, "keep reading") come from the `ESSAYS` array in `main.js`.
 - **Adding an essay:** copy any file in `public/essays/`, change its text, and add an entry to `ESSAYS`.
 - **Hebrew terms:** wrap a term like this:
-  `<span class="heb">galut<span class="tip"><span class="he">גלות</span>Exile.</span></span>`
+  `<span class="heb">galus<span class="tip"><span class="he">גלות</span>Exile.</span></span>`
 - **Pull quotes:** `<div class="pullquote"><p><span>Your line.</span></p></div>`
 - **Scripture:** `<blockquote class="scripture">"…"<cite>Psalms 126:2</cite></blockquote>`
 - **About photo:** add `public/assets/img/about.jpg` and swap the placeholder in `index.html` and `about.html` (marked with a comment).
