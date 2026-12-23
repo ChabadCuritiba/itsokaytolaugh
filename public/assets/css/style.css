@@ -624,3 +624,6 @@ em, .italic { font-style: italic; }
 .contact-form textarea { min-height: 170px; resize: vertical; }
 .contact-form input:focus, .contact-form textarea:focus { outline: none; box-shadow: 0 0 0 4px var(--yellow); }
 @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
+
+.sent-msg { background: var(--yellow); border: 2px solid var(--ink); border-radius: var(--r-sm); padding: 14px 16px; font-weight: 600; margin: 0; }
+.sent-msg[hidden] { display: none; }

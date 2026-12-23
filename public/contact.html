@@ -31,31 +31,30 @@
         <p style="margin-top:28px;color:var(--ink-soft);max-width:36ch">Every message is read. Replies may take a few days, so feel free to try the <a href="/practices">joy practices</a> in the meantime.</p>
       </div>
 
-      <form class="contact-form reveal d1" id="contact-form">
+      <form class="contact-form reveal d1" id="contact-form" action="https://formsubmit.co/joycoach609@gmail.com" method="POST">
+        <p class="sent-msg" id="sent-msg" role="status" hidden>Thank you! Your message is on its way. 💡</p>
+        <input type="hidden" name="_subject" value="New message from It’s okay to laugh">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" id="next-url" value="">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <label>Your name
           <input name="name" type="text" autocomplete="name" required>
         </label>
-        <label>Subject
-          <input name="subject" type="text" placeholder="A question about joy">
+        <label>Your email
+          <input name="email" type="email" autocomplete="email" required>
         </label>
         <label>Message
           <textarea name="message" required></textarea>
         </label>
-        <button class="btn" type="submit">Write the email <span class="arrow">→</span></button>
-        <p class="tiny" style="margin:0">This opens your email app with the message ready to send.</p>
+        <button class="btn" type="submit">Send message <span class="arrow">→</span></button>
       </form>
     </section>
   </main>
   <div data-site-footer></div>
   <script src="/assets/js/main.js" defer></script>
   <script>
-    document.getElementById("contact-form").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var f = e.target;
-      var subject = f.subject.value.trim() || "Hello from It’s okay to laugh";
-      var body = f.message.value.trim() + "\n\n" + f.name.value.trim();
-      location.href = "mailto:joycoach609@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    });
+    document.getElementById("next-url").value = location.origin + "/contact?sent=1";
+    if (new URLSearchParams(location.search).get("sent")) document.getElementById("sent-msg").hidden = false;
   </script>
 </body>
 </html>

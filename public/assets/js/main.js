@@ -7,7 +7,7 @@
 
 /* ---- Sign-up: paste your form endpoint here (Formspree, Mailchimp, ConvertKit,
    a Firebase Function, etc.). Leave empty and the form shows a "not connected" note. ---- */
-const SIGNUP_ENDPOINT = "";
+const SIGNUP_ENDPOINT = "https://formsubmit.co/ajax/joycoach609@gmail.com";
 
 /* ---- Essays: the single source of truth for all essay cards ---- */
 const ESSAYS = [
@@ -347,7 +347,7 @@ function initSignup() {
       const res = await fetch(SIGNUP_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, _subject: "New newsletter sign-up: It’s okay to laugh", _template: "table" }),
       });
       if (!res.ok) throw new Error(res.status);
       form.reset();
