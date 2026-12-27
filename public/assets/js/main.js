@@ -22,11 +22,11 @@ const ESSAYS = [
     art: "smiles",
   },
   {
-    slug: "dont-let-miserable-people-bring-you-down",
-    title: "Don’t Let Miserable People Bring You Down",
-    hook: "Misery is contagious. So is joy. You get to decide which one you catch — and which one you spread.",
-    minutes: 6,
-    tag: "Inspired by Dennis Prager",
+    slug: "where-are-the-happiness-experts",
+    title: "Where Are All the Happiness Experts?",
+    hook: "Almost every book about happiness is really about unhappiness. So I asked people what joy is. Nobody knew.",
+    minutes: 5,
+    tag: "Essay",
     topic: "life",
     color: "coral",
     art: "sun",
@@ -173,7 +173,7 @@ function renderChrome() {
         <path d="M60 60 Q500 560 940 60" fill="none" stroke="#FFF8EC" stroke-width="28" stroke-linecap="round"/>
       </svg>
       <div class="wrap">
-        <p class="eyebrow">The newsletter</p>
+        <p class="eyebrow">Stay close</p>
         <h2 id="cta-title">One day, joy will be our <em>currency.</em></h2>
         <p class="join">Join the quest.</p>
         <form class="signup" novalidate>
@@ -198,7 +198,7 @@ function renderChrome() {
           <a href="/#books">Books</a>
           <a href="/about">The Quest</a>
           <a href="/contact">Contact</a>
-          <a href="#join">Newsletter</a>
+          <a href="#join">Join the quest</a>
         </nav>
       </div>
     </footer>`;
@@ -260,7 +260,7 @@ function renderEssayGrids() {
       return;
     }
     grid.innerHTML = list.map((e, i) => essayCard(e, { feature: i === 0 })).join("") +
-      (mode === "all" ? `<div class="essay-card soon reveal"><div><h3>More joy<br>in the oven.</h3><p style="margin:12px auto 0">New essays arrive with the newsletter.</p><a class="btn btn-small" href="#join">Get them first</a></div></div>` : "");
+      (mode === "all" ? `<div class="essay-card soon reveal"><div><h3>More joy<br>in the oven.</h3><p style="margin:12px auto 0">New essays are on their way.</p><a class="btn btn-small" href="#join">Join the quest</a></div></div>` : "");
   });
 
   // Filters on the Essays page
@@ -347,7 +347,7 @@ function initSignup() {
       const res = await fetch(SIGNUP_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ email, _subject: "New newsletter sign-up: It’s okay to laugh", _template: "table" }),
+        body: JSON.stringify({ email, _subject: "New sign-up: It’s okay to laugh", _template: "table" }),
       });
       if (!res.ok) throw new Error(res.status);
       form.reset();

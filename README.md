@@ -24,7 +24,7 @@ A static site (plain HTML, CSS, and JavaScript, no build step) hosted on Firebas
 
 ## Editing
 
-- **Header, footer, and the newsletter CTA** are injected by `public/assets/js/main.js`, so you edit them in one place.
+- **Header, footer, and the "Join the quest" sign-up** are injected by `public/assets/js/main.js`, so you edit them in one place.
 - **Essay cards** (home, essays page, "keep reading") come from the `ESSAYS` array in `main.js`.
 - **Adding an essay:** copy any file in `public/essays/`, change its text, and add an entry to `ESSAYS`.
 - **Hebrew terms:** wrap a term like this:
@@ -32,7 +32,7 @@ A static site (plain HTML, CSS, and JavaScript, no build step) hosted on Firebas
 - **Pull quotes:** `<div class="pullquote"><p><span>Your line.</span></p></div>`
 - **Scripture:** `<blockquote class="scripture">"…"<cite>Psalms 126:2</cite></blockquote>`
 - **About photo:** add `public/assets/img/about.jpg` and swap the placeholder in `index.html` and `about.html` (marked with a comment).
-- **Newsletter:** set `SIGNUP_ENDPOINT` at the top of `main.js` (Formspree, Mailchimp, ConvertKit, or a Firebase Function). It POSTs JSON `{ email }`. Until you set it, the form says sign-ups aren't connected yet.
+- **Forms:** the contact form and the "Join the quest" box send to joycoach609@gmail.com through FormSubmit (formsubmit.co). The first message after a deploy triggers a one-time activation email.
 
 ## Design tokens
 
