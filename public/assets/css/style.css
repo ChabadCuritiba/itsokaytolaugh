@@ -638,3 +638,5 @@ em, .italic { font-style: italic; }
 .book:hover .cover-img { transform: translateY(-8px) rotate(-1.5deg); box-shadow: 14px 16px 0 var(--ink); }
 .book .book-title { font-family: var(--font-display); font-weight: 560; font-size: 1.35rem; line-height: 1.15; margin-top: 4px; }
 @media (max-width: 860px) { .book { align-items: center; text-align: center; } .book .cover-img { height: 360px; } }
+
+.big-line { font-family: var(--font-display); font-weight: 560; font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.2; border-left: 5px solid var(--coral); padding-left: 18px; margin: 8px 0 22px; }
