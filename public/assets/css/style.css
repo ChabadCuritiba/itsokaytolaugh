@@ -640,3 +640,13 @@ em, .italic { font-style: italic; }
 @media (max-width: 860px) { .book { align-items: center; text-align: center; } .book .cover-img { height: 360px; } }
 
 .big-line { font-family: var(--font-display); font-weight: 560; font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.2; border-left: 5px solid var(--coral); padding-left: 18px; margin: 8px 0 22px; }
+
+/* ---------- About the author ---------- */
+.author { margin-top: var(--section); }
+.author-card { border: 2px solid var(--ink); border-radius: var(--r-lg); background: var(--cream-2); padding: clamp(28px, 5vw, 64px); }
+.author-card h2 { margin-bottom: 28px; }
+.author-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 56px); }
+.author-cols p { color: var(--ink); }
+.author-cols a { text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (max-width: 760px) { .author-cols { grid-template-columns: 1fr; } }
+.quote-by { font-family: var(--font-display); font-style: italic; font-size: 1.2rem; margin: -12px 0 20px; color: var(--ink-soft); }
